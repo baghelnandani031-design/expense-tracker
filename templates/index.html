@@ -1,0 +1,100 @@
+{% extends "header.html" %}
+
+
+
+{% block content %}
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+  <div class="container">
+    <a class="navbar-brand" href="{{ url_for('index') }}">
+      <i class="fas fa-wallet"></i> ExpenseTracker
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link active" href="{{ url_for('index') }}">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('about') }}">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('contact') }}">Contact</a>
+        </li>
+        <li class="nav-item ms-lg-3">
+          <a class="btn btn-primary btn-sm" href="#addForm">Add New Expense</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+    <div class="container mt-5">
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark shadow text-white">
+            <h4 class="mb-0"> Entry Form</h4>
+        </div>
+        <div class="card-body">
+            <form id="expenseForm" method="POST" action="/add">
+                <div class="mb-3 fw-bold">
+                    <label for="formTitle" class="form-label">Title</label>
+                    <input type="text"  class="form-control" name="formTitle" id="formTitle" placeholder="Apna title yahan likhein(max 50 chars)" required maxlength="50">
+                    
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3 fw-bold">
+                        <label for="formDate" class="form-label">Date</label>
+                        <input type="date"  name="formDate" class="form-control" id="formDate" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3 fw-bold">
+                        <label for="formNumber" class="form-label">Spend Money</label>
+                        <input type="number" name="formNumber" class="form-control" id="formNumber" placeholder="0" min="0">
+                    </div>
+                </div>
+
+                <div class="mb-3 fw-bold">
+                    <label for="formDescription" class="form-label">Description</label>
+                    <textarea name="formDescription" class="form-control" id="formDescription" rows="3"></textarea>
+                </div>
+
+                <div class="d-grid ">
+                    <button type="submit" class="bg-dark shadow text-white ">Submit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<div>
+    
+    <div class="container mt-5" >
+    <table>
+       
+
+ <tr style="text-align: right;">
+    <th class="bg-dark shadow text-white">S.N.</th>
+    <th class="bg-dark shadow text-white">title</th>
+    <th class="bg-dark shadow text-white">Date</th>
+    <th class="bg-dark shadow text-white">Money</th>
+    <th class="bg-dark shadow text-white">Description</th>
+    <th class="bg-dark shadow text-white">Choices</th>
+  </tr>
+
+  {% for expense in expenses %}
+  <tr>
+    <td>{{ expense.id }}</td>
+    <td>{{ expense.title }}</td>
+    <td>{{ expense.date_spent.strftime('%Y-%m-%d') }}</td>
+    <td>${{ "%.2f"|format(expense.amount) }}</td>
+    <td>{{ expense.description }}</td>
+    <td>
+     <a href="#" class="btn btn-sm btn-warning">Edit</a>
+        <a href="{{ url_for('delete_expense', id=expense.id) }}" class="btn btn-sm btn-danger">Delete</a>   
+    </td>
+  </tr> 
+  {% endfor %}
+    </table> 
+</div>
+{% endblock %}
